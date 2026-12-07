@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — Pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">◈</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Pre-token protocols, ranked by what a launch would be worth. Snapshot <span id="asof">—</span> · No token recorded means no token on the record, never proof of none.</p>
+    </div>
+  </div>
+  <button class="btn" id="methodBtn" type="button">Methodology</button>
+</header>
+
+<section class="kpis" id="kpis">
+  <div class="kpi"><span class="kpi-label">Protocols tracked</span><span class="kpi-value" id="kpiRows">—</span></div>
+  <div class="kpi"><span class="kpi-label">Watchlist covered</span><span class="kpi-value" id="kpiWatch">—</span></div>
+  <div class="kpi"><span class="kpi-label">Total implied value</span><span class="kpi-value" id="kpiTotal">—</span></div>
+  <div class="kpi"><span class="kpi-label">Global median FDV / TVL</span><span class="kpi-value" id="kpiMedian">—</span></div>
+  <div class="kpi"><span class="kpi-label">Model</span><span class="kpi-value" id="kpiModel">—</span></div>
+</section>
+
+<section class="filters">
+  <input id="search" type="search" placeholder="Search name, slug or chain…" aria-label="Search protocols">
+  <div class="tier" role="group" aria-label="Tier filter">
+    <button type="button" data-tier="all" class="on">All <span id="countAll"></span></button>
+    <button type="button" data-tier="watchlist">Watchlist <span id="countWatch"></span></button>
+    <button type="button" data-tier="early">Early Radar <span id="countEarly"></span></button>
+  </div>
+  <select id="catFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chainFilter" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <span class="showing" id="showing"></span>
+</section>
+
+<main class="layout">
+  <div class="table-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="rank">Rank</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="category">Category</th>
+          <th data-sort="tvl_usd" class="num">TVL</th>
+          <th data-sort="change_7d" class="num">7d Growth</th>
+          <th data-sort="age_days" class="num">Days Live</th>
+          <th data-sort="implied_value_usd" class="num">Implied Value</th>
+          <th data-sort="capital" class="num">Est. Farm Cost</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="foot">Implied value is the model's own claim from the snapshot's figures, never a promise of a launch. Farm costs are estimates for one position, not advice.</p>
+  </div>
+  <aside class="drawer" id="drawer" aria-label="Protocol detail">
+    <div class="drawer-empty" id="drawerEmpty">
+      <p class="drawer-hint">Select a row to inspect its valuation breakdown and farm plan.</p>
+    </div>
+    <div class="drawer-body" id="drawerBody" hidden></div>
+  </aside>
+</main>
+
+<div class="modal-back" id="modalBack" hidden>
+  <div class="modal" role="dialog" aria-label="Methodology">
+    <div class="modal-head"><h2>How the radar values a launch</h2><button class="btn" id="modalClose" type="button">Close</button></div>
+    <div id="methodBody"></div>
+  </div>
+</div>
+
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
